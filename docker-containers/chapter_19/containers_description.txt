@@ -1,0 +1,64 @@
+Chapter 19 - Docker Containers Description
+============================================
+
+This chapter provides three Docker setups, each made of a Dockerfile,
+a docker-compose.yml, an init/ folder and a matching run-pg-docker*.sh
+launcher script.
+
+Every launcher script:
+1. builds the image (--force-rm --no-cache)
+2. starts the container(s) in the background
+3. waits 5 seconds for PostgreSQL to finish starting
+4. opens an interactive bash shell inside the container as the "postgres" user
+5. stops the container when the shell is closed
+
+Data is persisted on host volumes under
+~/LearnPostgreSQL/docker-vols/chapter19/..., one per setup.
+
+
+1. run-pg-docker-pg_trgm.sh -> chapter19-pg_trgm/
+--------------------------------------------------
+- Image: postgres:latest, with vim, sudo, less, emacs-nox, net-tools and
+  procps installed.
+- A single container named "learn_postgresql", exposed on host port
+  65019 (mapped to 5432).
+- Init scripts create:
+    - the "postgres" superuser password, plus login roles "luca" and
+      "enrico"
+    - group roles "book_authors", "forum_admins", "forum_stats" and
+      their grants
+    - three tablespaces: ts_a, ts_b, ts_c
+    - the "forumdb" database (owned by role "forum") with tables
+      users, categories, posts, tags and j_posts_tags
+- Purpose: demonstrates the pg_trgm extension (trigram-based text
+  similarity search) on the forum database.
+
+2. run-pg-docker-pgvector.sh -> chapter19-pgvector/
+------------------------------------------------------
+- Image: postgres:18, with the same extra packages as above plus
+  postgresql-18-pgvector (the pgvector extension for storing and
+  searching vector/embedding data).
+- A single container named "learn_postgresql", exposed on host port
+  65019 (mapped to 5432).
+- Same init sequence as chapter19-pg_trgm (users, roles, tablespaces,
+  forumdb).
+- This script also runs "docker compose down" before building, unlike
+  the other two.
+- Purpose: demonstrates the pgvector extension for vector similarity
+  search.
+
+3. run-pg-docker.sh (default) -> chapter19-postgresql_fdw/
+--------------------------------------------------------------
+- Image: postgres:latest, also including postgresql-18-pgvector.
+- Two containers, built from the same Dockerfile/init scripts but with
+  separate data volumes and hostnames:
+    - pg_fdw1, exposed on host port 65020 (mapped to 5432)
+    - pg_fdw2, exposed on host port 65021 (mapped to 5432)
+- Same base init sequence as the other setups (users, roles,
+  tablespaces, forumdb), plus an extra init step (004-chapter19add.sh)
+  that, on pg_fdw1 only, truncates the "categories" table (cascading),
+  leaving pg_fdw1's forum data empty so it can be populated/accessed
+  via postgres_fdw from pg_fdw2.
+- Purpose: demonstrates postgres_fdw (Foreign Data Wrapper), using two
+  independent PostgreSQL instances to simulate querying data on a
+  remote server from a local one.
