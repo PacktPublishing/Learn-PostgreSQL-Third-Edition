@@ -1,0 +1,9 @@
+--
+-- Chapter 12
+--
+
+-- create extension plperl
+-- requires to be run by superuser
+-- requires package postgresql-plperl-19 to be installed
+
+CREATE EXTENSION plperl;

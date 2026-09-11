@@ -1,0 +1,11 @@
+--
+-- Chapter 12
+--
+
+-- query installed extensions
+
+SELECT x.extname, x.extversion, n.nspname, a.comment
+FROM pg_extension x
+JOIN pg_available_extensions a on a.name = x.extname
+JOIN pg_namespace n ON n.oid = x.extnamespace
+ORDER BY 1;

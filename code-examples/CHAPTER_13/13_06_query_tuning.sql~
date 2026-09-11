@@ -1,0 +1,47 @@
+--
+-- chapter 13
+--
+-- example of query tuning
+
+/*
+ Ensure there are no indexes on the table
+
+forumdb=> DROP INDEX idx_post_author_created_on;
+DROP INDEX
+forumdb=> DROP INDEX idx_post_category;
+DROP INDEX
+forumdb=> DROP INDEX idx_post_created_on;
+DROP INDEX
+
+*/
+
+
+SELECT p.title, p.created_on
+FROM posts p
+JOIN users u ON u.pk = p.author
+WHERE u.username = 'fluca1978'
+AND  daterange( CURRENT_DATE - 20, CURRENT_DATE ) @> p.created_on::date;
+
+
+
+
+/*
+forumdb=> EXPLAIN ANALYZE SELECT p.title, p.created_on
+FROM posts p
+JOIN users u ON u.pk = p.author
+WHERE u.username = 'fluca1978'
+AND  daterange( CURRENT_DATE - 20, CURRENT_DATE ) @> p.created_on::date;
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=12.45..1606.29 rows=2 width=19)
+              (actual time=0.464..1.997 rows=13.00 loops=1)
+   ->  Index Scan using users_username_key on users u  (cost=0.28..8.29 rows=1 width=4)
+                                                       (actual time=0.025..0.028 rows=1.00 loops=1)
+   ->  Bitmap Heap Scan on posts p  (cost=12.17..1597.98 rows=2 width=23)
+                                    (actual time=0.433..1.955 rows=13.00 loops=1)
+         ->  Bitmap Index Scan on idx_post_author_created_on  (cost=0.00..12.17 rows=500 width=0)
+	                                                      (actual time=0.200..0.200 rows=500.00 loops=1)
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.707 ms
+*/

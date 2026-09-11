@@ -1,0 +1,22 @@
+version: '3.3'
+
+services:
+  learn_postgresql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: 'learn_postgresql'
+    ports:
+      - '65001:5432'
+      - '8080:8080'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'LearnPostgreSQL_3rdEd'
+      POSTGRES_DB: 'postgres'
+      PGDATA: '/postgres/19/data'
+      SERVER_NAME: 'pg_standalone'
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/:Z
+      - ~/LearnPostgreSQL/docker-vols/chapter19:/postgres/19/data:U,Z
+#      - ./postgresql.conf:/postgres/19/data/postgresql.conf
+#      - ./lighthttpd.conf:/etc/lighttpd/lighttpd.conf

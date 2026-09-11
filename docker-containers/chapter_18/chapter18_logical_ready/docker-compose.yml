@@ -1,0 +1,36 @@
+version: '3.3'
+
+services:
+  learn_postgresql_pub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: 'pg_pub'
+    ports:
+      - '65001:5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'LearnPostgreSQL_3rdEd'
+      POSTGRES_DB: 'postgres'
+      PGDATA: '/postgres/19/data'
+      SERVER_NAME: 'pg_pub'
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/:Z
+      - ~/LearnPostgreSQL/docker-vols/chapter18_locgical_pub/data:/postgres/19/data:U,Z
+ 
+  learn_postgresql_sub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: 'pg_sub'
+    ports:
+      - '65002:5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'LearnPostgreSQL_3rdEd'
+      POSTGRES_DB: 'postgres'
+      PGDATA: '/postgres/19/data'
+      SERVER_NAME: 'pg_sub'
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/:Z
+      - ~/LearnPostgreSQL/docker-vols/chapter18_logical_sub/data:/postgres/19/data:U,Z

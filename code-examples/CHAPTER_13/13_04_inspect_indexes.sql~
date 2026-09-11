@@ -1,0 +1,17 @@
+--
+-- Chapter 13
+--
+
+-- creating indexes on the posts table
+
+
+CREATE INDEX idx_post_category
+ON posts( category );
+
+
+CREATE INDEX idx_post_author_created_on
+ON posts( author, created_on );
+
+
+CREATE INDEX idx_post_created_on
+ON posts USING hash ( created_on );

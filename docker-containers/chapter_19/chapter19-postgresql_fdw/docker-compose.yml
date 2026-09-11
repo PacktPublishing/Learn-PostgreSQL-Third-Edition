@@ -1,0 +1,36 @@
+version: '3.3'
+
+services:
+  pg_fdw1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: 'pg_fdw1'
+    ports:
+      - '65020:5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'LearnPostgreSQL_3rdEd'
+      POSTGRES_DB: 'postgres'
+      PGDATA: '/postgres/19/data'
+      SERVER_NAME: 'pg_fdw1'
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/:Z
+      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw1:/postgres/19/data:U,Z
+
+  pg_fdw2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: 'pg_fdw2'
+    ports:
+      - '65021:5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'LearnPostgreSQL_3rdEd'
+      POSTGRES_DB: 'postgres'
+      PGDATA: '/postgres/19/data'
+      SERVER_NAME: 'pg_fdw2'
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d/:Z
+      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw2:/postgres/19/data:U,Z
