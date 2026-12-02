@@ -4,7 +4,7 @@ DOCKER_IMAGE_TO_RUN=$1
 
 # if not an image specified, use the default
 if [ -z "$DOCKER_IMAGE_TO_RUN" ]; then
-    DOCKER_IMAGE_TO_RUN=chapter19-pg_trgm
+    DOCKER_IMAGE_TO_RUN=standalone
     echo "Using default image <$DOCKER_IMAGE_TO_RUN>"
 fi
 
@@ -15,7 +15,7 @@ fi
 
 
 cd $DOCKER_IMAGE_TO_RUN
-DOCKER_CONTAINER_NAME=${DOCKER_IMAGE_TO_RUN}_learn_postgresql_1
+DOCKER_CONTAINER_NAME=${DOCKER_IMAGE_TO_RUN}_learn_postgresql_master_pub_1
 
 # check for docker-compose
 DOCKER_COMPOSE=$(which docker-compose 2>/dev/null)
@@ -50,7 +50,13 @@ SECS=5
 echo "Waiting $SECS secs for the container to complete starting..."
 sleep $SECS
 
+if [ "$DOCKER_CONTAINER_NAME" = "chapter9_learn_postgresql_1" ]; then
+	echo "chown on tablespaces directories"
+	$SUDO docker exec $DOCKER_CONTAINER_NAME chown -R postgres:postgres /data
+fi
+
 $SUDO docker exec --user postgres --workdir /var/lib/postgresql -it  $DOCKER_CONTAINER_NAME /bin/bash
 
-$SUDO "Stopping the container $DOCKER_CONTAINER_NAME"
+
+echo "Stopping the container $DOCKER_CONTAINER_NAME"
 $SUDO docker stop $DOCKER_CONTAINER_NAME

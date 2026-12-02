@@ -15,7 +15,7 @@ fi
 
 
 cd $DOCKER_IMAGE_TO_RUN
-DOCKER_CONTAINER_NAME=${DOCKER_IMAGE_TO_RUN}_pg_fdw1_1
+DOCKER_CONTAINER_NAME=${DOCKER_IMAGE_TO_RUN}_learn_postgresql_pub_1
 
 
 # check for docker-compose

@@ -16,5 +16,5 @@ services:
       PGDATA: '/postgres/19/data'
       SERVER_NAME: ''
     volumes:
-      - ./init:/docker-entrypoint-initdb.d/:Z
-      - ~/LearnPostgreSQL/docker-vols/chapter14:/postgres/19/data:U,Z
+      - ./init:/docker-entrypoint-initdb.d
+      - ~/LearnPostgreSQL/docker-vols/chapter14:/postgres/19/data

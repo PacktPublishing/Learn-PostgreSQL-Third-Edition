@@ -15,8 +15,8 @@ services:
       PGDATA: '/postgres/19/data'
       SERVER_NAME: 'pg_fdw1'
     volumes:
-      - ./init:/docker-entrypoint-initdb.d/:Z
-      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw1:/postgres/19/data:U,Z
+      - ./init:/docker-entrypoint-initdb.d
+      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw1:/postgres/19/data
 
   pg_fdw2:
     build:
@@ -32,5 +32,5 @@ services:
       PGDATA: '/postgres/19/data'
       SERVER_NAME: 'pg_fdw2'
     volumes:
-      - ./init:/docker-entrypoint-initdb.d/:Z
-      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw2:/postgres/19/data:U,Z
+      - ./init:/docker-entrypoint-initdb.d
+      - ~/LearnPostgreSQL/docker-vols/chapter19/chapter19-postgresql_fdw2:/postgres/19/data

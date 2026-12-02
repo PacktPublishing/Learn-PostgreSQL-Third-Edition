@@ -1,7 +1,7 @@
-FROM docker.io/postgres:19beta3
+FROM docker.io/postgres:19
 
 RUN apt-get update \
- && apt-get install -y net-tools vim sudo less emacs-nox procps postgresql-18-pgvector
+ && apt-get install -y net-tools vim sudo less emacs-nox procps postgresql-19-pgvector
 
 RUN mkdir -p /data/tablespaces      \
  && mkdir -p /data/tablespaces/ts_a \
